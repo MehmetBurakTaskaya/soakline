@@ -52,59 +52,61 @@
     </header>
 
     <main class="layout">
-      <section class="stage" aria-label="The three lanes">
-        <div class="lanes" id="lanes"></div>
-        <div class="transport" id="transport"></div>
-        <p class="parcel-note num" id="parcel-note"></p>
-      </section>
+      <div class="workbench">
+        <section class="stage" aria-label="The three lanes">
+          <div class="lanes" id="lanes"></div>
+          <div class="transport" id="transport"></div>
+          <p class="parcel-note num" id="parcel-note"></p>
+        </section>
 
-      <aside class="panel" id="controls" aria-label="Controls"></aside>
+        <aside class="panel" id="controls" aria-label="Controls"></aside>
 
-      <section class="analysis" aria-label="Results">
-        <div class="verdict" id="verdict" aria-live="polite"></div>
+        <section class="analysis" aria-label="Results">
+          <div class="verdict" id="verdict" aria-live="polite"></div>
 
-        <figure class="curve">
-          <div class="curve-head">
-            <span class="label">Water over the whole trip, by speed</span>
-            <div class="legend" aria-hidden="true">
-              <span>total</span><span class="head">on the head</span><span class="body">front and back</span
-              ><span class="sim">simulation</span><span class="best">driest</span>
+          <figure class="curve">
+            <div class="curve-head">
+              <span class="label">Water over the whole trip, by speed</span>
+              <div class="legend" aria-hidden="true">
+                <span>total</span><span class="head">on the head</span><span class="body">front and back</span
+                ><span class="sim">simulation</span><span class="best">driest</span>
+              </div>
             </div>
-          </div>
-          <canvas
-            id="curve"
-            role="img"
-            aria-label="Water collected against running speed, with the three lanes marked"
-          ></canvas>
-          <p class="callout" id="callout"></p>
-        </figure>
-
-        <div class="cases">
-          <div class="cases-text">
-            <h3>When does running pay?</h3>
-            <p>
-              Only wind and drop size decide who wins: rain intensity and distance scale every lane alike. The search
-              tries every pair and jumps to the extreme.
-            </p>
-            <div class="cases-buttons">
-              <button class="btn" id="best-case" type="button">Best case for running</button>
-              <button class="btn" id="worst-case" type="button">Worst case for running</button>
-            </div>
-            <p class="case-note" id="case-note" aria-live="polite"></p>
-          </div>
-          <figure class="sweep-map" id="sweep-map">
             <canvas
-              id="sweep"
+              id="curve"
               role="img"
-              aria-label="Map of how much the fastest lane saves over the slowest, across wind and drop size"
+              aria-label="Water collected against running speed, with the three lanes marked"
             ></canvas>
-            <figcaption>
-              Fastest lane against slowest, across wind (left: headwind, right: tailwind) and drop size (up: bigger).
-              Blue: running pays. Orange: running costs.
-            </figcaption>
+            <p class="callout" id="callout"></p>
           </figure>
-        </div>
-      </section>
+
+          <div class="cases">
+            <div class="cases-text">
+              <h3>When does running pay?</h3>
+              <p>
+                Only wind and drop size decide who wins: rain intensity and distance scale every lane alike. The search
+                tries every pair and jumps to the extreme.
+              </p>
+              <div class="cases-buttons">
+                <button class="btn" id="best-case" type="button">Best case for running</button>
+                <button class="btn" id="worst-case" type="button">Worst case for running</button>
+              </div>
+              <p class="case-note" id="case-note" aria-live="polite"></p>
+            </div>
+            <figure class="sweep-map" id="sweep-map">
+              <canvas
+                id="sweep"
+                role="img"
+                aria-label="Map of how much the fastest lane saves over the slowest, across wind and drop size"
+              ></canvas>
+              <figcaption>
+                Fastest lane against slowest, across wind (left: headwind, right: tailwind) and drop size (up: bigger).
+                Blue: running pays. Orange: running costs.
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+      </div>
 
       <section class="explainer" id="how" aria-labelledby="how-title">
         <h2 id="how-title">How it works</h2>
