@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    .ink { stroke: #1b1c1f; }
+    .water { fill: #2c6aa0; }
+    @media (prefers-color-scheme: dark) {
+      .ink { stroke: #ebe7de; }
+      .water { fill: #6eaee6; }
+    }
+  </style>
+  <defs>
+    <clipPath id="drop">
+      <path d="M16 3.5C16 3.5 6.5 14.6 6.5 20.4a9.5 9.5 0 0 0 19 0C25.5 14.6 16 3.5 16 3.5Z" />
+    </clipPath>
+  </defs>
+  <rect class="water" x="0" y="19.5" width="32" height="13" clip-path="url(#drop)" />
+  <path class="ink" d="M16 3.5C16 3.5 6.5 14.6 6.5 20.4a9.5 9.5 0 0 0 19 0C25.5 14.6 16 3.5 16 3.5Z" fill="none" stroke-width="2" stroke-linejoin="round" />
+  <path class="ink" d="M2 19.5h28" stroke-width="2" stroke-linecap="round" />
+</svg>

@@ -16,13 +16,13 @@ export const CELL_X = 1;
 export const CELL_T = 0.2;
 
 /** Parcels per m² of the side-on plane at most; keeps a storm drawable at 60 fps. */
-export const MAX_PARCEL_DENSITY = 180;
+export const MAX_PARCEL_DENSITY = 120;
 
 export const CANDIDATES_PER_CELL = Math.ceil(MAX_PARCEL_DENSITY * MAX_TERMINAL_VELOCITY * CELL_X * CELL_T);
 
 /** How many parcels per m² to show: heavier rain looks denser, but not linearly so. */
 export function visualDensity(intensity: number): number {
-  return Math.min(MAX_PARCEL_DENSITY, Math.max(12, 28 * Math.sqrt(intensity)));
+  return Math.min(MAX_PARCEL_DENSITY, Math.max(8, 16 * Math.sqrt(intensity)));
 }
 
 export interface FieldSpec {

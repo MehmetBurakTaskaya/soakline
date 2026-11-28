@@ -68,7 +68,7 @@ export function isAbsorbed(lane: LaneRun, key: number, index: number): boolean {
   return set !== undefined && set[index] === 1;
 }
 
-export type HitListener = (x: number, z: number, face: Face) => void;
+export type HitListener = (x: number, z: number, face: Face, t: number) => void;
 
 const scratch = newCellBuffer();
 
@@ -131,7 +131,7 @@ export function advanceLane(
             }
             caught[k] = 1;
           }
-          if (onHit) onHit(xg - w * (tg - entry.t), vt * (tg - entry.t), FACES[entry.edge]!);
+          if (onHit) onHit(xg - w * (tg - entry.t), vt * (tg - entry.t), FACES[entry.edge]!, entry.t);
         }
       }
     }

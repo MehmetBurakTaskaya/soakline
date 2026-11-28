@@ -18,11 +18,11 @@ import { pose, type Point } from './gait';
 import { sizeCanvas, type Palette } from './theme';
 
 /** Metres of air shown above the ground. */
-export const SKY_M = 2.7;
+export const SKY_M = 2.5;
 const GROUND_PX = 22;
 /** Where the runner sits across the lane, as a fraction of its width. */
 const RUNNER_AT = 0.36;
-const ROOF_Z = 2.4;
+const ROOF_Z = 2.3;
 const ROOF_BACK = 0.3;
 const ROOF_LENGTH = 3.4;
 const SPLASH_LIFE = 0.35;
@@ -220,9 +220,9 @@ export class LaneView {
     ctx.strokeStyle = f.palette.rain;
     ctx.lineCap = 'round';
     ctx.lineWidth = 1;
-    ctx.globalAlpha = 0.35;
+    ctx.globalAlpha = 0.28;
     ctx.stroke(light);
-    ctx.globalAlpha = 0.75;
+    ctx.globalAlpha = 0.6;
     ctx.stroke(dark);
     ctx.globalAlpha = 0.5;
     ctx.stroke(splashes);
@@ -250,8 +250,8 @@ export class LaneView {
     ctx.fillRect(X(to - 0.3) - post, Y(ROOF_Z), post, Y(0) - Y(ROOF_Z));
     ctx.fillStyle = pal.muted;
     ctx.font = '600 9px "IBM Plex Sans", system-ui, sans-serif';
-    ctx.textBaseline = 'bottom';
-    ctx.fillText('SHELTER', left + 4, Y(ROOF_Z) - roofH - 3);
+    ctx.textBaseline = 'top';
+    ctx.fillText('SHELTER', X(from + 0.35) + post + 5, Y(ROOF_Z) + 4);
     ctx.restore();
   }
 

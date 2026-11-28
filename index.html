@@ -2,11 +2,259 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Soakline</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Soakline · walk or run in the rain?</title>
+    <meta
+      name="description"
+      content="Walk, jog or sprint through the same rain and see who stays driest. Change the wind, the rain and the body; a particle simulation checks the formula as you go."
+    />
+    <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Soakline · walk or run in the rain?" />
+    <meta
+      property="og:description"
+      content="Three runners, one rain field, live wind. A particle simulation and the closed-form physics, side by side."
+    />
+    <meta property="og:url" content="https://mehmetburaktaskaya.github.io/soakline/" />
+    <meta property="og:image" content="https://mehmetburaktaskaya.github.io/soakline/social-preview.png" />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
-    <main id="app"></main>
+    <a class="skip" href="#controls">Skip to controls</a>
+    <header class="masthead">
+      <div class="brand">
+        <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+          <defs>
+            <clipPath id="mark-drop">
+              <path d="M16 3.5C16 3.5 6.5 14.6 6.5 20.4a9.5 9.5 0 0 0 19 0C25.5 14.6 16 3.5 16 3.5Z" />
+            </clipPath>
+          </defs>
+          <rect x="0" y="19.5" width="32" height="13" fill="var(--water)" clip-path="url(#mark-drop)" />
+          <path
+            d="M16 3.5C16 3.5 6.5 14.6 6.5 20.4a9.5 9.5 0 0 0 19 0C25.5 14.6 16 3.5 16 3.5Z"
+            fill="none"
+            stroke="var(--ink)"
+            stroke-width="1.8"
+            stroke-linejoin="round"
+          />
+          <path d="M2 19.5h28" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+        <h1 class="wordmark">Soakline</h1>
+      </div>
+      <div class="tools">
+        <button class="btn" id="share" type="button">Copy link</button>
+        <button class="btn" id="keys" type="button" aria-haspopup="dialog">Keys</button>
+        <button class="btn" id="theme" type="button">Theme: auto</button>
+      </div>
+      <p class="dek">Walk, jog or sprint through the same rain. Change the wind and see who stays driest.</p>
+    </header>
+
+    <main class="layout">
+      <section class="stage" aria-label="The three lanes">
+        <div class="lanes" id="lanes"></div>
+        <div class="transport" id="transport"></div>
+        <p class="parcel-note num" id="parcel-note"></p>
+      </section>
+
+      <aside class="panel" id="controls" aria-label="Controls"></aside>
+
+      <section class="analysis" aria-label="Results">
+        <div class="verdict" id="verdict" aria-live="polite"></div>
+
+        <figure class="curve">
+          <div class="curve-head">
+            <span class="label">Water over the whole trip, by speed</span>
+            <div class="legend" aria-hidden="true">
+              <span>total</span><span class="head">on the head</span><span class="body">front and back</span
+              ><span class="sim">simulation</span><span class="best">driest</span>
+            </div>
+          </div>
+          <canvas
+            id="curve"
+            role="img"
+            aria-label="Water collected against running speed, with the three lanes marked"
+          ></canvas>
+          <p class="callout" id="callout"></p>
+        </figure>
+
+        <div class="cases">
+          <div class="cases-text">
+            <h3>When does running pay?</h3>
+            <p>
+              Only wind and drop size decide who wins: rain intensity and distance scale every lane alike. The search
+              tries every pair and jumps to the extreme.
+            </p>
+            <div class="cases-buttons">
+              <button class="btn" id="best-case" type="button">Best case for running</button>
+              <button class="btn" id="worst-case" type="button">Worst case for running</button>
+            </div>
+            <p class="case-note" id="case-note" aria-live="polite"></p>
+          </div>
+          <figure class="sweep-map" id="sweep-map">
+            <canvas
+              id="sweep"
+              role="img"
+              aria-label="Map of how much the fastest lane saves over the slowest, across wind and drop size"
+            ></canvas>
+            <figcaption>
+              Fastest lane against slowest, across wind (left: headwind, right: tailwind) and drop size (up: bigger).
+              Blue: running pays. Orange: running costs.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="explainer" id="how" aria-labelledby="how-title">
+        <h2 id="how-title">How it works</h2>
+        <div class="steps">
+          <section>
+            <h3>Rain is falling water</h3>
+            <p>
+              Drops of diameter <var>D</var> fall at a terminal speed set by their size (Atlas et al., 1973) and drift
+              with the wind <var>w</var>:
+            </p>
+            <div class="eq">
+              <var>v</var><sub>t</sub> = 9.65 − 10.3 e<sup>−0.6<var>D</var></sup> m/s
+            </div>
+            <p>
+              Rain intensity <var>I</var> is water landing per second, so the air holds <var>φ</var> = <var>I</var> /
+              <var>v</var><sub>t</sub> of water by volume.
+            </p>
+          </section>
+          <section>
+            <h3>Look from the runner</h3>
+            <p>Running at <var>v</var>, you see the rain move at</p>
+            <div class="eq"><var>u</var> = (<var>w</var> − <var>v</var>, −<var>v</var><sub>t</sub>)</div>
+            <p>
+              That is the slant in each lane. A face of area <var>A</var> facing it catches
+              <var>φ</var>·<var>A</var>·|<var>u</var>·<var>n</var>| of water every second.
+            </p>
+          </section>
+          <section>
+            <h3>Add up the box</h3>
+            <p>
+              For an upright body (height <var>H</var>, depth <var>D</var><sub>b</sub>, width <var>W</var>) over a
+              distance <var>d</var>:
+            </p>
+            <div class="eq">
+              <var>V</var> = <var>I W D</var><sub>b</sub>
+              <span class="frac"
+                ><span><var>d</var></span
+                ><span><var>v</var></span></span
+              >
+              +
+              <span class="frac"
+                ><span><var>I</var></span
+                ><span><var>v</var><sub>t</sub></span></span
+              >
+              <var>W H</var> |<var>w</var> − <var>v</var>|
+              <span class="frac"
+                ><span><var>d</var></span
+                ><span><var>v</var></span></span
+              >
+            </div>
+            <p>The first term is rain on your head: it only counts time outside. The second is rain you run into.</p>
+          </section>
+          <section>
+            <h3>No wind: run</h3>
+            <p>
+              With <var>w</var> = 0 the second term is <var>I W H d</var> / <var>v</var><sub>t</sub>, the same at any
+              speed: you sweep the same column of air. Only the head term shrinks, so faster is always drier.
+            </p>
+          </section>
+          <section>
+            <h3>Tailwind: match it</h3>
+            <p>
+              At <var>v</var> = <var>w</var> the rain falls straight down on you and the second term vanishes. Run
+              faster and you catch up with rain the wind is carrying. That makes the wind speed the driest pace whenever
+            </p>
+            <div class="eq"><var>w</var> &gt; <var>v</var><sub>t</sub> <var>D</var><sub>b</sub> / <var>H</var></div>
+            <p>which is about 1 m/s for an adult in ordinary rain. Below that, keep sprinting.</p>
+          </section>
+          <section>
+            <h3>Leaning shifts it</h3>
+            <p>
+              Leaning forward by <var>θ</var> tilts your back up into rain that falls straight down. The driest pace is
+              where the rain runs parallel to your spine:
+            </p>
+            <div class="eq"><var>v</var> ≈ <var>w</var> + <var>v</var><sub>t</sub> tan <var>θ</var></div>
+          </section>
+          <section>
+            <h3>The simulation</h3>
+            <p>
+              Drops are placed by where and when they would hit the ground, from a seeded hash, so all three lanes run
+              through the very same drops. Each drop's path in the runner's frame is a straight line, so the moment it
+              enters the box is solved exactly, at any frame rate.
+            </p>
+            <p>
+              The count lands within its error bar of the formula above: the dots on the curve are full simulated runs.
+            </p>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Soakline · MIT licence · by Mehmet Burak Taşkaya</span>
+      <a href="https://github.com/MehmetBurakTaskaya/soakline">Source on GitHub</a>
+    </footer>
+
+    <dialog id="keys-dialog" aria-labelledby="keys-title">
+      <h2 id="keys-title">Keyboard</h2>
+      <table>
+        <tbody>
+          <tr>
+            <td><kbd>Space</kbd></td>
+            <td>Play or pause</td>
+          </tr>
+          <tr>
+            <td><kbd>R</kbd></td>
+            <td>Restart</td>
+          </tr>
+          <tr>
+            <td><kbd>E</kbd></td>
+            <td>Skip to the end</td>
+          </tr>
+          <tr>
+            <td><kbd>←</kbd> <kbd>→</kbd></td>
+            <td>Wind −/+ 0.5 m/s (<kbd>Shift</kbd>: 2 m/s)</td>
+          </tr>
+          <tr>
+            <td><kbd>0</kbd></td>
+            <td>No wind</td>
+          </tr>
+          <tr>
+            <td><kbd>1</kbd>–<kbd>4</kbd></td>
+            <td>Drizzle, steady, downpour, storm</td>
+          </tr>
+          <tr>
+            <td><kbd>[</kbd> <kbd>]</kbd></td>
+            <td>Slower or faster playback</td>
+          </tr>
+          <tr>
+            <td><kbd>B</kbd> <kbd>W</kbd></td>
+            <td>Best or worst case for running</td>
+          </tr>
+          <tr>
+            <td><kbd>X</kbd></td>
+            <td>Show the physics box</td>
+          </tr>
+          <tr>
+            <td><kbd>T</kbd></td>
+            <td>Switch theme</td>
+          </tr>
+          <tr>
+            <td><kbd>?</kbd></td>
+            <td>This list</td>
+          </tr>
+        </tbody>
+      </table>
+      <form method="dialog"><button class="btn" style="margin-top: 0.9rem">Close</button></form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status"></div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
