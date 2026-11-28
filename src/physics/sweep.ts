@@ -2,7 +2,8 @@ import { tripWater, type Scenario } from './analytic';
 import { MAX_DROP_MM, MIN_DROP_MM } from './rain';
 
 export const SWEEP_WIND = { min: -10, max: 10, step: 0.5 };
-export const SWEEP_DROP = { min: MIN_DROP_MM, max: MAX_DROP_MM, step: 0.25 };
+// Same step as the drop-size slider, so a found case is exactly what the slider shows.
+export const SWEEP_DROP = { min: MIN_DROP_MM, max: MAX_DROP_MM, step: 0.1 };
 
 export interface SweepPoint {
   wind: number;

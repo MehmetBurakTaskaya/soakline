@@ -519,13 +519,13 @@ export class App {
     const slowIdx = speeds.indexOf(Math.min(...speeds));
     const fast = gerund(LANES[fastIdx]!.label);
     const slow = gerund(LANES[slowIdx]!.label);
-    const where = `${capital(windText(p.wind))} with ${p.dropSize.toFixed(2).replace(/0$/, '')} mm drops.`;
+    const where = `${windText(p.wind)} with ${p.dropSize.toFixed(1)} mm drops.`;
     if (kind === 'best') {
       const why =
         p.wind > 0
-          ? `${capital(fast)} keeps pace with the wind, so only the head gets wet, while ${slow} is soaked from behind.`
-          : 'Less time out in rain that is blowing at you.';
-      this.caseNote = `Best case for running: ${where} ${capital(fast)} catches ${(p.saving * 100).toFixed(0)}% less than ${slow}. ${why}`;
+          ? `it keeps pace with the wind, so only the head gets wet, while ${slow} gets soaked from behind.`
+          : 'less time out in rain that is blowing at you.';
+      this.caseNote = `Best case for running: ${where} ${capital(fast)} catches ${(p.saving * 100).toFixed(0)}% less than ${slow}: ${why}`;
     } else if (p.saving < 0) {
       this.caseNote = `Worst case for running: ${where} ${capital(fast)} catches ${(1 - p.saving).toFixed(1)}× the water of ${slow}: ${slow} drifts along with the rain, ${fast} runs into it.`;
     } else {
