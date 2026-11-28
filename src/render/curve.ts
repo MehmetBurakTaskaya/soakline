@@ -208,7 +208,12 @@ export class CurveChart {
     const label = `driest · ${d.optimum.speed.toFixed(1)} m/s`;
     const right = ox > width - 120;
     ctx.textAlign = right ? 'right' : 'left';
-    ctx.fillText(label, ox + (right ? -9 : 9), oy - 7);
+    // A paper halo keeps the label readable where the curve runs through it.
+    ctx.lineJoin = 'round';
+    ctx.strokeStyle = pal.paper;
+    ctx.lineWidth = 4;
+    ctx.strokeText(label, ox + (right ? -9 : 9), oy + 18);
+    ctx.fillText(label, ox + (right ? -9 : 9), oy + 18);
 
     // Lane markers; the driest of the three gets the accent ring.
     const driest = d.lanes.reduce((a, l, i) => (l.water < d.lanes[a]!.water ? i : a), 0);
