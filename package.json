@@ -1,0 +1,43 @@
+{
+  "name": "soakline",
+  "version": "0.1.0",
+  "description": "Walk, jog or sprint through the same rain and see who stays driest. A rain-and-wind simulator with the closed-form physics beside it.",
+  "author": "Mehmet Burak Taşkaya",
+  "license": "MIT",
+  "homepage": "https://mehmetburaktaskaya.github.io/soakline/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MehmetBurakTaskaya/soakline.git"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm run test",
+    "capture": "node scripts/capture.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@fontsource/ibm-plex-sans": "5.3.0",
+    "@fontsource/newsreader": "5.3.0",
+    "@types/node": "26.6.11",
+    "eslint": "10.14.0",
+    "globals": "17.14.0",
+    "playwright-core": "1.65.1",
+    "prettier": "3.9.10",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.72.1",
+    "vite": "8.3.5",
+    "vitest": "5.0.5"
+  }
+}
