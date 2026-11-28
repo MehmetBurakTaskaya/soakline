@@ -947,9 +947,13 @@ body.card .layout {
   padding-top: 1rem;
 }
 
+body.card .lane {
+  height: 148px;
+}
+
 body.capture .transport,
 body.capture .parcel-note {
-  visibility: hidden;
+  display: none;
 }
 
 @media (max-width: 1100px) {

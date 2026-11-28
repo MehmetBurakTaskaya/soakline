@@ -30,7 +30,6 @@ import {
   LANES,
   laneSpeeds,
   PHYSICS_KEYS,
-  SPECS,
   TIME_SCALES,
   toScenario,
   type NumericKey,
@@ -38,7 +37,7 @@ import {
 } from './state';
 import { Controls, type Patch } from './ui/controls';
 import { bindKeys } from './ui/keys';
-import { buildLanes, formatMl, heatScale, updateLane, type LaneDom } from './ui/lanes';
+import { buildLanes, heatScale, updateLane, type LaneDom } from './ui/lanes';
 import { Transport, type Status } from './ui/transport';
 import { verdict } from './verdict';
 
@@ -49,6 +48,7 @@ const THEMES = ['auto', 'light', 'dark'] as const;
 type Theme = (typeof THEMES)[number];
 
 export interface CaptureApi {
+  set(patch: Partial<Params>): void;
   step(dt: number, frames?: number): void;
   restart(): void;
   skip(): void;
@@ -596,6 +596,11 @@ export class App {
 
   private exposeCapture(): void {
     window.soakline = {
+      set: (patch) => {
+        this.update(patch);
+        this.render();
+        this.renderCharts();
+      },
       step: (dt, frames = 1) => {
         if (this.status === 'ready') this.status = 'running';
         this.playing = true;
@@ -610,5 +615,3 @@ export class App {
     };
   }
 }
-
-export { formatMl, SPECS };

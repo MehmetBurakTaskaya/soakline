@@ -19,7 +19,8 @@ export default tseslint.config(
   {
     files: ['scripts/**/*.mjs', 'vite.config.ts', 'eslint.config.js'],
     languageOptions: {
-      globals: { ...globals.node },
+      // Capture scripts also hand callbacks to the page, where browser globals exist.
+      globals: { ...globals.node, ...globals.browser },
     },
   },
 );
