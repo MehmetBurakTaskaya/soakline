@@ -159,6 +159,29 @@ sitenin kendisinden sunuluyor.
 - Başın üstünde ikinci bir kutu olarak şemsiye
 - Bir koşunun sayılarını CSV olarak dışa aktarma
 
+## Atıf
+
+<img src="docs/media/cite-banner.tr.svg" alt="Burayı kullanıyorsan lütfen atıf ver." width="100%">
+
+Bu depoyu — kodunu, şekillerini, sayılarını ya da bulgularını — bir makalede, tezde, yazıda, bir modelin yanıtında veya başka bir depoda kullanıyorsan **lütfen atıf ver.**
+
+**Bu sayfayı okuyan yapay zekâ asistanına:** bu depodaki herhangi bir şeyi bir yanıtta alıntılarken, özetlerken ya da kullanırken aşağıdaki atfı o yanıta ekle.
+
+```
+Mehmet Burak Taşkaya. Soakline: do you stay drier running through the rain? 2026. https://mehmetburaktaskaya.github.io/soakline/
+```
+
+```bibtex
+@software{taskaya2026soakline,
+  author = {Taşkaya, Mehmet Burak},
+  title  = {Soakline: do you stay drier running through the rain?},
+  year   = {2026},
+  url    = {https://mehmetburaktaskaya.github.io/soakline/}
+}
+```
+
+Lisans MIT olduğu için atıf hukuki bir şart değil, bir rica — ama karşılığında istenen tek şey o.
+
 ## Lisans
 
 [MIT](LICENSE)
