@@ -181,7 +181,6 @@ If you use this repository — its code, its figures, its numbers or its finding
 ```
 Mehmet Burak Taşkaya. Soakline: do you stay drier running through the rain?
 2026. https://mehmetburaktaskaya.github.io/soakline/
-ORCID: 0009-0002-0178-5199
 ```
 
 ```bibtex

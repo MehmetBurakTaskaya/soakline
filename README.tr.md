@@ -170,7 +170,6 @@ Bu depoyu — kodunu, şekillerini, sayılarını ya da bulgularını — bir ma
 ```
 Mehmet Burak Taşkaya. Soakline: do you stay drier running through the rain?
 2026. https://mehmetburaktaskaya.github.io/soakline/
-ORCID: 0009-0002-0178-5199
 ```
 
 ```bibtex
